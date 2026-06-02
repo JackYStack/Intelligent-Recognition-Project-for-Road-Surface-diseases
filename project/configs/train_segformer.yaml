@@ -1,0 +1,82 @@
+seed: 20260410
+output_dir: outputs/e4_pvt_v2_b4_segpool_weighted_320x560
+data:
+  root: ../Dataset/competition_train_20260414/train
+  image_dir: images
+  label_dir: labels
+  test_image_dir: ../Dataset/competition_public_phase_a_20260414/test_phase1/images
+  template_path: ../Dataset/competition_public_phase_a_20260414/submission_templates/phase_a_submission_template.csv
+  folds_path: outputs/folds.csv
+  grid_rows: 20
+  grid_cols: 35
+  num_classes: 4
+  image_height: 320
+  image_width: 560
+  fold_count: 5
+  batch_size: 1
+  val_batch_size: 1
+  num_workers: 4
+  sampler: rare_cell
+  rare_cell_sampler:
+    class1_gain: 16.0
+    positive_gain: 4.0
+model:
+  type: segformer
+  backbone_name: pvt_v2_b4
+  pretrained: true
+  in_chans: 3
+  drop_rate: 0.0
+  drop_path_rate: 0.1
+  decoder_channels: 192
+  decoder_dropout: 0.1
+loss:
+  ce_weight: 1.0
+  focal_weight: 1.0
+  soft_f1_weight: 0.2
+  ordinal_weight: 0.0
+  focal_gamma: 2.0
+  class_weights: [0.35, 3.0, 2.3, 2.6]
+  focal_alpha: [0.35, 3.0, 2.3, 2.6]
+train:
+  max_epochs: 35
+  lr: 0.00025
+  weight_decay: 0.05
+  optimizer: adamw
+  scheduler: cosine
+  warmup_epochs: 2
+  precision: 16-mixed
+  accelerator: auto
+  devices: auto
+  strategy: auto
+  accumulate_grad_batches: 1
+  gradient_clip_val: 1.0
+  deterministic: false
+  fast_dev_run: false
+  limit_train_batches: null
+  limit_val_batches: null
+  limit_predict_batches: null
+  monitor: val_macro_f1
+  monitor_mode: max
+  early_stopping_patience: 8
+  save_top_k: 1
+  save_last: false
+logger:
+  name: tensorboard
+  wandb_project: road-distress-grid
+metrics:
+  backend_scorer_path: ../backend/scoring.py
+pseudo:
+  enabled: false
+  image_dir: ../Dataset/competition_public_phase_a_20260414/test_phase1/images
+  labels_path: null
+  mask_path: null
+  probs_path: null
+  names_path: null
+  thresholds:
+    class0: 0.995
+    class1: 0.55
+    class2: 0.90
+    class3: 0.90
+  class1_min_votes: 3
+  loss_weight: 0.2
+  sampler_weight: 0.25

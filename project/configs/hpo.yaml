@@ -1,0 +1,14 @@
+base_config: configs/train_grid_convnextv2.yaml
+search:
+  lr: [0.00018, 0.00025, 0.0003]
+  image_height: [224, 288, 320]
+  image_width: [392, 504, 560]
+  focal_gamma: [1.5, 2.0]
+  soft_f1_weight: [0.0, 0.2, 0.4]
+  class1_gain: [8.0, 16.0, 24.0]
+  positive_gain: [2.0, 4.0, 6.0]
+defaults:
+  folds: [0]
+  max_trials: 12
+  metric: val_macro_f1
+  mode: max

@@ -1,0 +1,38 @@
+seed: 20260410
+output_dir: outputs/infer
+data:
+  test_image_dir: ../Dataset/competition_public_phase_a_20260414/test_phase1/images
+  template_path: ../Dataset/competition_public_phase_a_20260414/submission_templates/phase_a_submission_template.csv
+  grid_rows: 20
+  grid_cols: 35
+  num_classes: 4
+  image_height: 320
+  image_width: 560
+  val_batch_size: 1
+  num_workers: 4
+model:
+  type: grid
+  backbone_name: convnextv2_tiny.fcmae_ft_in22k_in1k
+  pretrained: false
+  in_chans: 3
+  drop_rate: 0.0
+  drop_path_rate: 0.0
+  head_channels: 256
+  head_dropout: 0.0
+infer:
+  tta_hflip: true
+  tta_sizes:
+    - [320, 560]
+    - [384, 672]
+  class_bias: null
+  probs_path: outputs/infer/probs.npy
+  out_csv: outputs/infer/submission.csv
+pseudo:
+  enabled: false
+  thresholds:
+    class0: 0.995
+    class1: 0.55
+    class2: 0.90
+    class3: 0.90
+  class1_min_votes: 3
+  loss_weight: 0.2

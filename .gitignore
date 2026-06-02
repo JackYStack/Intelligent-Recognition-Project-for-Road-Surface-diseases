@@ -1,0 +1,54 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local datasets and competition packages
+Dataset/
+路面病害智能识别ai挑战赛-决赛/
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+
+# Training outputs, checkpoints, logs, and exported artifacts
+outputs/
+project/outputs/
+jupyterlab/
+lightning_logs/
+wandb/
+runs/
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.engine
+*.npy
+*.npz
+
+# Large pretrained model weights
+pretrained/**/*.safetensors
+pretrained/**/*.bin
+pretrained/**/*.pt
+convnextv2_base/**/*.safetensors
+convnextv2_base/**/*.bin
+convnextv2_base/**/*.pt
+
+# Local cache folders
+.cache/
+hf-cache*/
+torch-cache*/
+

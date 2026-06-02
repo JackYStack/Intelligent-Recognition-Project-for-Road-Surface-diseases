@@ -1,0 +1,36 @@
+seed: 20260410
+data:
+  root: ../Dataset/competition_train_20260414/train
+  image_dir: images
+  label_dir: labels
+  test_image_dir: ../Dataset/competition_public_phase_a_20260414/test_phase1/images
+  template_path: ../Dataset/competition_public_phase_a_20260414/submission_templates/phase_a_submission_template.csv
+  folds_path: outputs/folds.csv
+  grid_rows: 20
+  grid_cols: 35
+  num_classes: 4
+  image_height: 640
+  image_width: 1120
+  fold_count: 5
+  batch_size: 1
+  val_batch_size: 1
+  num_workers: 4
+  sampler: rare_cell
+  rare_cell_sampler:
+    class1_gain: 16.0
+    positive_gain: 4.0
+pseudo:
+  enabled: false
+  image_dir: ../Dataset/competition_public_phase_a_20260414/test_phase1/images
+  labels_path: null
+  mask_path: null
+  probs_path: null
+  names_path: null
+  thresholds:
+    class0: 0.995
+    class1: 0.55
+    class2: 0.90
+    class3: 0.90
+  class1_min_votes: 3
+  loss_weight: 0.2
+  sampler_weight: 0.25
